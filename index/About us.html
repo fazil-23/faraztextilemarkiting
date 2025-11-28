@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faraz Textile Marketing</title>
+    <link rel="shortcut icon" href="./2 logo.webp" type="image/x-icon">
+
+    <style>
+        /* ===== Body & Overlay ===== */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: #534a4a9d;
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(221, 210, 210, 0.356);
+            /* dark overlay */
+            z-index: 0;
+        }
+
+        /* ===== Header ===== */
+        header {
+            width: 100%;
+            padding: 10px 40px;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgb(22, 21, 21);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            /* keep above content */
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid white;
+            transition: 0.4s ease;
+        }
+
+        .logo img:hover {
+            transform: scale(1.15);
+            box-shadow: 0 0 12px #ffcc00;
+            border-color: #ffcc00;
+        }
+
+        .logo h1 {
+            margin: 0;
+            color: white;
+            font-size: 26px;
+            letter-spacing: 1px;
+        }
+
+        /* ===== Navbar ===== */
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 25px;
+            position: relative;
+        }
+
+        nav ul li {
+            position: relative;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-size: 18px;
+            transition: 0.3s ease;
+            cursor: pointer;
+        }
+
+        nav ul li a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 0%;
+            height: 2px;
+            background: #ffcc00;
+            transition: 0.6s ease;
+        }
+
+        nav ul li a:hover {
+            color: #ffcc00;
+            transform: scale(1.05);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        /* ===== Dropdown ===== */
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 60px;
+            left: 0;
+            background: rgba(0, 0, 0, 0.9);
+            padding: 10px 0;
+            border-radius: 4px;
+            min-width: 180px;
+            z-index: 2;
+        }
+
+        .dropdown-menu li {
+            padding: 8px 15px;
+        }
+
+        .dropdown-menu li a {
+            color: white;
+            font-size: 16px;
+        }
+
+        .dropdown-menu li a:hover {
+            color: #ffcc00;
+        }
+
+        .dropdown.active .dropdown-menu {
+            display: block;
+        }
+
+        /* ===== Heading Banner ===== */
+        .heading-banner {
+            text-align: center;
+            background: rgba(49, 31, 31, 0.9);
+            margin: 20px 50px 40px 50px;
+            padding: 40px 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px 2px rgb(0, 0, 0);
+
+        }
+
+        .heading-banner h1 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            color: #ffeeee;
+            text-decoration: underline rgba(255, 255, 255, 0.822);
+            opacity: 0;
+            /* start invisible */
+            transform: translateX(-100px);
+            /* left se start */
+            animation: slideInText 9s forwards;
+            /* animation */
+        }
+
+        /* Slide-in keyframes */
+        @keyframes slideInText {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .heading-banner p {
+            font-size: 15px;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+
+        /* ===== Cards Container ===== */
+        .cards-container {
+            display: block;
+            margin: 80px 50px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.863);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            max-width: 500px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid;
+        }
+
+        .card li {
+            margin: 10px;
+        }
+
+        .card h1 {
+            text-decoration: underline;
+        }
+
+        .card img {
+            width: 100%;
+            max-width: 450px;
+            height: auto;
+            display: block;
+            margin: 15px auto 0 auto;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgb(0, 0, 0);
+        }
+
+        /* ===== LEFT / RIGHT alignment ===== */
+        .right-card {
+            margin-left: auto;
+        }
+
+        .left-card {
+            margin-right: auto;
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 768px) {
+            .cards-container {
+                margin: 40px 20px;
+            }
+
+            .card {
+                max-width: 100%;
+                margin: 0 auto;
+            }
+
+            .right-card,
+            .left-card {
+                margin: 20px auto !important;
+            }
+        }
+
+        /* ===== Footer ===== */
+        footer {
+            width: 100%;
+            padding: 20px;
+            text-align: center;
+            background: rgba(29, 27, 27, 0.9);
+            color: white;
+            font-size: 16px;
+            position: relative;
+            bottom: 0;
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 10px;
+                padding: 20px;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .Home {
+                margin: 100px 20px;
+                padding: 30px;
+            }
+
+            .Home h1 {
+                font-size: 28px;
+            }
+
+            .Home p {
+                font-size: 16px;
+            }
+        }
+
+        /* ===== Footer ===== */
+        footer {
+            width: 100%;
+            padding: 20px 0;
+            background: rgb(22, 21, 21);
+            color: white;
+            font-family: Arial, sans-serif;
+            position: relative;
+            text-align: center;
+            z-index: 5;
+            height: 290px;
+        }
+
+        .footer-nav {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-right: 60%;
+        }
+
+        .footer-nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            position: relative;
+            transition: 0.3s ease;
+        }
+
+        .footer-nav a:hover {
+            color: #ffcc00;
+        }
+
+        .footer-dropdown {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .footer-dropdown ul {
+            list-style: none;
+            padding: 10px 0;
+            margin: 0;
+            position: absolute;
+            top: 25px;
+            left: 0;
+            background: rgba(29, 27, 27, 0.9);
+            display: none;
+            border-radius: 4px;
+            min-width: 150px;
+            z-index: 10;
+        }
+
+        .footer-dropdown ul li a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            padding: 5px 15px;
+            transition: 0.3s ease;
+        }
+
+        .footer-dropdown ul li a:hover {
+            color: #ffcc00;
+        }
+
+        .footer-dropdown.active ul {
+            display: block;
+        }
+
+        .footer-contact {
+            margin-left: 67%;
+        }
+
+        
+
+
+        /* HAMBURGER ICON */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 6px;
+        }
+
+        .hamburger span {
+            width: 30px;
+            height: 3px;
+            background: white;
+            border-radius: 5px;
+            transition: 0.4s;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translateY(8px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translateY(-8px);
+        }
+
+        /* =======================
+   GLOBAL RESPONSIVE FIXES
+========================== */
+
+/* ----- Large Tablets & Small Laptops (max 1024px) ----- */
+@media (max-width: 1024px) {
+    header {
+        padding: 10px 20px;
+    }
+
+    .cards-container {
+        margin: 50px 20px;
+    }
+
+    .card {
+        max-width: 90%;
+    }
+}
+
+/* ----- Tablets (max 768px) ----- */
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        gap: 12px;
+        padding: 15px;
+    }
+
+    nav ul {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .heading-banner {
+        margin: 20px;
+        padding: 25px;
+    }
+
+    .cards-container {
+        margin: 30px 15px;
+    }
+
+    .card {
+        max-width: 100%;
+        margin: 25px auto;
+    }
+
+    .footer-nav {
+        flex-direction: column;
+        gap: 12px;
+        margin-right: 0;
+        text-align: center;
+    }
+
+    .footer-contact {
+        margin-left: 0;
+        text-align: center;
+    }
+}
+
+/* ----- Mobile Screens (max 480px) ----- */
+@media (max-width: 480px) {
+
+    body {
+        font-size: 13px;
+    }
+
+    header {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 10px 15px;
+    }
+
+    .logo img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .logo h1 {
+        font-size: 16px;
+    }
+
+    /* Hamburger menu */
+    .hamburger {
+        display: flex;
+    }
+
+    nav ul {
+        position: absolute;
+        top: 65px;
+        right: 0;
+        width: 100%;
+        display: none;
+        flex-direction: column;
+        gap: 12px;
+        padding: 20px 0;
+        background: rgba(0, 0, 0, 0.95);
+        border-radius: 0 0 10px 10px;
+        text-align: center;
+    }
+
+    nav ul.active {
+        display: flex;
+    }
+
+    nav ul li a {
+        font-size: 14px;
+    }
+
+    /* Heading Banner */
+    .heading-banner {
+        margin: 10px;
+        padding: 20px;
+    }
+
+    .heading-banner h1 {
+        font-size: 20px;
+    }
+
+    .heading-banner p {
+        font-size: 13px;
+    }
+
+    /* Cards */
+    .card {
+        padding: 20px;
+    }
+
+    .card h1 {
+        font-size: 18px;
+    }
+
+    .card li {
+        font-size: 13px;
+    }
+
+    /* Footer */
+    footer {
+        height: auto;
+        padding: 20px 10px;
+        text-align: center;
+    }
+
+    .footer-nav {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .footer-nav a {
+        font-size: 14px;
+    }
+
+    .footer-dropdown ul {
+        position: static;
+        background: transparent;
+        padding: 0;
+    }
+
+    .footer-contact {
+        margin-left: 0;
+        font-size: 14px;
+        text-align: center;
+    }
+}
+
+
+         
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <a href="./index.html"><img src="./2 logo.webp" alt="Logo"></a>
+            <h1>Faraz Textile Marketing</h1>
+        </div>
+
+        <nav>
+            <ul id="nav-menu">
+                <li><a href="./index.html">Home</a></li>
+                <li><a href="#">About us</a></li>
+
+                <li class="dropdown">
+                    <a class="dropdown-toggle">Product ▼</a>
+                    <ul class="dropdown-menu">
+                       <li><a href="./Yarn.html">Yarn</a></li>
+                        <li><a href="./Fiber.html">Fiber</a></li>
+                        <li><a href="./Fabric.html">Fabric</a></li>
+                        <li><a href="./Towel.html"> Towel</a></li>
+                        <li><a href="./Bath Robe.html ">  Bath Robe</a></li>
+                        <li><a href="./Bed Linen.html"> Bed Linen</a></li>
+                        <li><a href="./Knitted Garments.html">Knitted Garments</a></li>
+                        <li><a href="./Woven Garments.html">Woven Garments</a></li>
+                    </ul>
+                </li>
+
+                <li><a href="./Contact.html">Contact</a></li>
+                <li><a href="./Login.html">Login</a></li>
+            </ul>
+        </nav>
+
+        <!-- HAMBURGER INSIDE HEADER -->
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </div>
+    </header>
+
+    </div>
+
+    <div class="cards-container">
+
+        <!-- Heading Banner (as-is) -->
+        <div class="heading-banner">
+            <h1>Faraz Textile Marketing Services</h1>
+            <p>As an apparel & textile buying agent, we follow professional procedures to serve your business needs for
+                textile sourcing efficiently and reliably.</p>
+        </div>
+
+        <!-- 1st (RIGHT) -->
+        <div class="card right-card">
+            <h1>Quality Assurance Procedures</h1>
+            <ul>
+                <li>Conduct Pre-Production Meeting with vendors</li>
+                <li>Track fabric status and verify quality</li>
+                <li>Carry out quality audit as per buyer’s requirements</li>
+                <li>Review production planning and monitor production status</li>
+                <li>Submission of forms and reports</li>
+            </ul>
+        </div>
+
+        <!-- 2nd (LEFT) -->
+        <div class="card left-card">
+            <h1>Quality Audit Pre-Production Stage</h1>
+            <ul>
+                <li>Fabric Inspection Procedure</li>
+                <li>Fabric Performance Testing</li>
+                <li>Preparation of Inspection</li>
+                <li>Pre-Production Meeting</li>
+            </ul>
+        </div>
+
+        <!-- 3rd (RIGHT) -->
+        <div class="card right-card">
+            <h1>Final Inspection:</h1>
+            <ul>
+                <li>Final lot inspection as per international standards with access to all lab facilities.</li>
+            </ul>
+        </div>
+
+        <!-- 4th (LEFT) -->
+        <div class="card left-card">
+            <h1>Visual Inspections</h1>
+            <ul>
+                <li>Weight per square meter</li>
+                <li>Quantity, packing and marking check</li>
+                <li>Material touch, feel, smell</li>
+                <li>Color/shade check</li>
+                <li>Measurement check.</li>
+                <li>And any other required quality standard</li>
+            </ul>
+        </div>
+
+        <!-- 5th (RIGHT) -->
+        <div class="card right-card">
+            <h1>Quality Assurance Management / Factory Evaluation and Compliance Audit</h1>
+            <ul>
+                <li>Prior to developing any business relationship with a potential supplier, SPENCER Q&A team will
+                    conduct a Factory Evaluation to assess the factory’s physical facilities as well as their quality
+                    performance. The Compliance team will then audit a factory that satisfies all requirements. General
+                    outlines of the audit are as follows:</li>
+                <li>Good factory setup</li>
+                <li>Condition and suitability of equipment</li>
+                <li>Quality conformance and technical competency</li>
+                <li>Safe and healthy workplace</li>
+                <li>Forced or involuntary labor</li>
+                <li>Disciplinary practice</li>
+                <li>Child Labor</li>
+                <li>Non-discrimination</li>
+                <li>Working hours and overtime</li>
+                <li>Fair wages</li>
+            </ul>
+        </div>
+
+        <!-- 6th (LEFT) -->
+        <div class="card left-card">
+            <h1>Sourcing</h1>
+            <ul>
+                <li>Proper sourcing is the key to success in imports from Pakistan. In order to execute a purchase order
+                    for you, it is vital to select the prime vendor who would fulfill your needs. The ability of a
+                    factory to produce your product at a given price is of great importance. At times we will refrain
+                    from accepting inquiries which are non-compatible to Pakistani vendor abilities.</li>
+                <li>Some of our sourcing prerequisites include:</li>
+                <li>Financial strength</li>
+                <li>Technical abilities</li>
+                <li>Factory layout, equipment. Personnel and productivity</li>
+                <li>Sample room</li>
+                <li>Vendor's strength and reputation in dealing with customers based on years of experience and
+                    interaction</li>
+            </ul>
+        </div>
+
+        <!-- 2 Heading Banner (as-is) -->
+        <div class="heading-banner">
+            <h1>Faraz Textile Marketing</h1>
+            <h1>About us</h1>
+        </div>
+
+        <!-- 7th (RIGHT) -->
+        <div class="card right-card">
+            <h1>Faraz Textile Marketing</h1>
+            <ul>
+                <li><u>Faraz Textile Marketing </u> — is backed by diverse and comprehensive management experience in
+                    sourcing for reputable International Companies. We offer in-depth knowledge and expertise in textile
+                    sourcing, production management and quality control.</li>
+                <li>We provide our clients the best sourcing of the product. The objective of our company is to offer
+                    our customers top-quality merchandise at a very competitive price and assist our vendors in
+                    maintaining their high-quality standards.</li>
+                <li>With our skilled, experienced professional, technical and quality control staff we come up to our
+                    customer’s satisfactions. Our merchandisers keep the buyers fully posted with the progress of their
+                    running orders.</li>
+            </ul>
+        </div>
+
+        <!-- 8th () -->
+        <div class="card left-card">
+            <h1>Faraz Textile Marketing</h1>
+            <ul>
+                <li>With our skilled, experienced professional, technical and quality control staff we come up to our
+                    customer’s satisfactions. Our merchandisers keep the buyers fully posted with the progress of their
+                    running orders.</li>
+                <li>We act as a link between our customers and suppliers to successfully manage the entire supply chain
+                    including sourcing, development, quality assurance, and logistics.</li>
+                <li>We can provide goods by many vertical integrated knitwear manufacturing units having in-house
+                    knitting, dyeing, stitching, embroidery, and printing facilities.</li>
+            </ul>
+        </div>
+
+        <!-- 3 Heading Banner (as-is) -->
+        
+
+    </div>
+
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-nav" style="display: flex; justify-content: center; gap: 30px; flex-wrap: wrap;">
+            <a href="./index.html" style="color: white; text-decoration: none; font-size: 16px;">Home</a>
+            <a href="./About us.html" style="color: white; text-decoration: none; font-size: 16px;">About Us</a>
+            <div class="footer-dropdown" style="position: relative;">
+                <a href="#" style="color: white; text-decoration: none; font-size: 16px;">Product ▼</a>
+                <ul>
+                        <li><a href="./Yarn.html">Yarn</a></li>
+                        <li><a href="./Fiber.html">Fiber</a></li>
+                        <li><a href="./Fabric.html">Fabric</a></li>
+                        <li><a href="./Towel.html"> Towel</a></li>
+                        <li><a href="./Bath Robe.html ">  Bath Robe</a></li>
+                        <li><a href="./Bed Linen.html"> Bed Linen</a></li>
+                        <li><a href="./Knitted Garments.html">Knitted Garments</a></li>
+                        <li><a href="./Woven Garments.html">Woven Garments</a></li>
+                </ul>
+            </div>
+            <a href="./Contact.html" style="color: white; text-decoration: none; font-size: 16px;">Contact</a>
+            <a href="./Login.html" style="color: white; text-decoration: none; font-size: 16px;">Login</a>
+        </div>
+
+        <div class="footer-contact">
+            <h3>Contact Us</h3>
+            <p>Phone: 0092-312-1074149</p>
+            <p>Email: faraztextile12@gmail.com</p>
+            <p>Address: B-40, C-1 Area, Usman Goth,</p>
+            <p>Near Jama Masjid Baqi, Liaquatabad, Karachi - Pakistan</p>
+        </div>
+
+        <p style="margin-top:15px; font-size:14px; color:#ccc;">
+            &copy; 2025 Faraz Textile Marketing. All Rights Reserved.
+        </p>
+    </footer>
+
+
+    <script>
+        // Dropdown toggle
+        const dropdown = document.querySelector(".dropdown");
+        const toggleBtn = document.querySelector(".dropdown-toggle");
+
+        toggleBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            dropdown.classList.toggle("active");
+        });
+
+        document.addEventListener("click", () => {
+            dropdown.classList.remove("active");
+        });
+
+        // Footer dropdown toggle
+        const footerDropdown = document.querySelector(".footer-dropdown");
+        const footerDropdownLink = footerDropdown.querySelector("a");
+        const footerDropdownMenu = footerDropdown.querySelector("ul");
+
+        footerDropdownLink.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            footerDropdownMenu.style.display = footerDropdownMenu.style.display === "block" ? "none" : "block";
+        });
+
+        document.addEventListener("click", () => {
+            footerDropdownMenu.style.display = "none";
+        });
+
+
+        const hamburger = document.querySelector(".hamburger");
+        const navMenu = document.querySelector("nav ul");
+
+        hamburger.addEventListener("click", (e) => {
+            e.stopPropagation();
+            hamburger.classList.toggle("active");
+            navMenu.classList.toggle("active");
+        });
+
+        document.addEventListener("click", () => {
+            navMenu.classList.remove("active");
+            hamburger.classList.remove("active");
+        });
+    </script>
+
+</body>
+
+</html>
