@@ -13,7 +13,7 @@
             margin: 0;
             padding: 0;
             font-family: Arial, sans-serif;
-            background-image: url("./Logo.webp");
+            background-color: #534a4a9d ;
             background-position: center;
             background-size: cover;
             background-repeat: no-repeat;
@@ -150,8 +150,13 @@
         .Home {
             position: relative;
             padding: 50px;
-            background: rgba(0, 0, 0, 0.801);
-            color: white;
+             background-image: url("./Logo.webp");
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            
+            color: rgb(0, 0, 0);
             max-width: 900px;
             margin: 120px auto 50px;
             border-radius: 15px;
@@ -160,20 +165,22 @@
 
         .Home img {
             width: 60%;
-            max-height: 350px;
+            max-height: 400px;
             object-fit: cover;
             border-radius: 10px;
             margin-bottom: 20px;
             transition: 0.5;
+            border: 1px solid;
         }
 
         .Home h1 {
             font-size: 36px;
-            margin-bottom: 20px;
-            color: white;
+            margin-bottom: 0px;
+            color: rgb(255, 255, 255);
+            background-color: #000000de;
             opacity: 0;
             transform: translateX(-100px);
-            animation: slideInText 9s forwards;
+            animation: slideInText 8s forwards;
         }
 
         @keyframes slideInText {
@@ -186,6 +193,7 @@
         .Home p {
             font-size: 18px;
             line-height: 1.6;
+            background-color: #998e8e;
         }
 
         /* ===== Footer ===== */
@@ -351,7 +359,9 @@
             .Home p {
                 font-size: 14px;
             }
+            
 
+            
             /* Footer Fix */
             footer {
                 height: auto;
@@ -429,6 +439,256 @@
                 margin-left: 0 !important;
             }
         }
+
+        /* ============ FEATURES ============ */
+        .section {
+            padding: 80px 5%;
+             background-color: rgba(0, 0, 0, 0);
+        }
+        .section h2 {
+            font-size: 36px;
+            font-weight: 700;
+            color: #000000;
+            text-align: center;
+            
+        }
+        .section p {
+            margin-top: 10px;
+            color: #000000;
+            text-align: center;
+            font-size: 18px;
+        }
+        .cards {
+            margin-top: 50px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgb(0, 0, 0);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            text-align: center;
+        }
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+        .card h3 {
+            margin-top: 15px;
+            font-size: 22px;
+            color: #003366;
+        }
+        .card p {
+            margin-top: 10px;
+            color: #666;
+            font-size: 15px;
+        }
+
+
+        /* Yaha say image ko formate ka kam shru */
+
+        /* ====== FEATURES: cards layout & style ====== */
+.section {
+  padding: 48px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color: #111;
+}
+
+.section h2 {
+  font-size: 2rem;
+  margin-bottom: 6px;
+  letter-spacing: -0.02em;
+}
+
+.section p {
+  color: #000000;
+  margin-bottom: 26px;
+}
+
+/* Cards grid */
+.cards {
+  display: grid;
+  gap: 22px;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+/* responsive breakpoints */
+@media (min-width: 640px) {
+  .cards { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 980px) {
+  .cards { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* Card base */
+.card {
+  background: linear-gradient(180deg, #5a4949, #3a363671);
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.822);
+  overflow: hidden;
+  transition: transform 260ms ease, box-shadow 260ms ease;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+/* Image container keeps aspect ratio */
+.card-media {
+  width: 100%;
+  height: 0;
+  padding-bottom: 62%; /* ~16:10 aspect ratio */
+  position: relative;
+  overflow: hidden;
+  background: #eee;
+}
+
+/* Card images - cover and centered */
+.card-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 400ms ease;
+  border: 2px solid black;
+  border-radius: 3px;
+}
+
+/* Card content */
+.card h3 {
+  font-size: 1.05rem;
+  margin: 16px;
+  margin-bottom: 6px;
+  color: #010042;
+}
+.card p {
+  margin: 0 16px 18px 16px;
+  color: #f5dbdb;
+  line-height: 1.45;
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+  flex-grow: 1;
+}
+
+/* Hover/Focus effects */
+.card:hover,
+.card:focus-within {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 36px rgba(18,24,40,0.12);
+  border: 2px solid black;
+  border-radius: 9px;
+}
+
+.card:focus-within .card-media img {
+  transform: scale(1.06);
+
+}
+
+/* Accessibility: keyboard focus outline */
+.card a, .card button {
+  outline: none;
+}
+.card:focus-within {
+  box-shadow: 0 0 0 4px rgba(38,132,255,0.12), 0 16px 36px rgba(18,24,40,0.12);
+}
+
+/* Small utility tweaks */
+@media (prefers-reduced-motion: reduce) {
+  .card, .card-media img { transition: none; transform: none; }
+}
+
+
+
+        /*  STORIES/GALLERY ka kam  */
+        .stories {
+            margin-top: 50px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+
+        .story {
+            position: relative;
+            height: 280px;
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        .story img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .story:hover img {
+            transform: scale(1.1);
+        }
+        .story:hover {
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+        .story-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 25px;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+            color: #fff;
+        }
+        .story-caption strong {
+            font-size: 18px;
+        }
+        .story-caption div {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        /* ============ TESTIMONIALS ============ */
+        .testimonials {
+            background: #fff;
+            padding: 80px 5%;
+        }
+        .testimonials h2 {
+            text-align: center;
+            color: #003366;
+        }
+        .testimonial-grid {
+            margin-top: 50px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .testimonial {
+            background: #979292;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+        .testimonial p {
+            font-style: italic;
+            color: #000000;
+        }
+        .testimonial cite {
+            margin-top: 15px;
+            font-weight: 600;
+            color: #003366;
+        }
+
+
     </style>
 </head>
 
@@ -484,7 +744,7 @@
     <!-- Home Section -->
     <section class="Home">
         <div>
-            <img src="./home image.jpeg" alt="Home Image">
+            <img src="./home.jpg" alt="Home Image">
             <h1>Faraz Textile Marketing</h1>
             <p>
                 A big sourcing agency & export house based in Karachi, Pakistan. We are dealing in woven home textile,
@@ -494,6 +754,77 @@
                 We are ideally placed to offer you the best quality merchandise and best price with timely delivery from
                 our huge database of reliable fabric manufacturers and exporters from this country.
             </p>
+                   <a href="./Yarn.html"> <button style="color: rgb(255, 255, 255);background-color: #19264e;border-radius: 30px;font-size: x-large;height: 50px; box-shadow: 2px 2px 10px 2px rgb(14, 105, 29);">Explore Products</button></a>
+    </section>
+    
+
+    <!-- FEATURES -->
+<section class="section fade-in">
+  <h2>What We Offer</h2>
+  <p>Comprehensive solutions tailored to your textile needs.</p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-media">
+        <img src="./1 global.png" alt="High quality fabric sample" loading="lazy" width="800" height="600">
+      </div>
+      <h3>High-Quality Fabrics</h3>
+      <p>Durable, stylish fabrics sourced from premium materials for all applications.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-media">
+        <img src="./2 yarn.png" alt="Custom yarn spools" loading="lazy" width="800" height="600">
+      </div>
+      <h3>Custom Yarns</h3>
+      <p>Specialized yarns designed for knitting, weaving, and industrial use.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-media">
+        <img src="./4 inte.png" alt="Sustainable textile process" loading="lazy" width="800" height="600">
+      </div>
+      <h3>Sustainable Practices</h3>
+      <p>Eco-friendly processes ensuring minimal environmental impact.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-media">
+        <img src="./3 sub.png" alt="Global shipping and logistics" loading="lazy" width="800" height="600">
+      </div>
+      <h3>Global Distribution</h3>
+      <p>Reliable supply chain and logistics for worldwide delivery.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- STORIES/GALLERY -->
+    <section class="section fade-in">
+        <h2>Our Showcase</h2>
+        <p>Inspiring projects and textile innovations.</p>
+        <div class="stories">
+            <div class="story">
+                <img src="./Olive.png" alt="Cotton Textile">
+                <div class="story-caption">
+                    <strong>Fabric Collections</strong>
+                    <div>Soft and versatile for everyday use.</div>
+                </div>
+            </div>
+            <div class="story">
+                <img src="./hod.webp" alt="Silk Yarn">
+                <div class="story-caption">
+                    <strong>Yarn Innovations</strong>
+                    <div>Luxury yarns for premium products.</div>
+                </div>
+            </div>
+            <div class="story">
+                <img src="./wool.webp" alt="Wool Fiber">
+                <div class="story-caption">
+                    <strong>Fiber Essentials</strong>
+                    <div>Warm and sustainable Fiber options.</div>
+                </div>
+            </div>
         </div>
     </section>
 
